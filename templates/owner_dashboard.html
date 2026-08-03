@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Owner Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="top-nav">
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+
+<a href="/owner/dashboard">Dashboard</a>
+
+<a href="/owner/bookings">Bookings</a>
+
+<a href="/room/add">Add Room</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="hero">
+
+<h1>Welcome Back, {{ fullname }} 👋</h1>
+
+<p>Manage your properties, earnings and bookings.</p>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card blue">
+<h3>🏠 Rooms</h3>
+<h1>{{ rooms|length }}</h1>
+</div>
+
+<div class="dashboard-card green">
+<h3>💰 Earnings</h3>
+<h1>Rs {{ total_earnings }}</h1>
+</div>
+
+<div class="dashboard-card orange">
+<h3>📅 Pending</h3>
+<h1>{{ pending_bookings }}</h1>
+</div>
+
+<div class="dashboard-card purple">
+<h3>✅ Confirmed</h3>
+<h1>{{ confirmed_bookings }}</h1>
+</div>
+
+</div>
+
+<div style="text-align:center;margin:35px 0;">
+
+<a href="/room/add">
+
+<button class="upload-btn">
+
+＋ Upload New Room
+
+</button>
+
+</a>
+
+</div>
+
+<h2 class="section-title">🏘 My Rooms</h2>
+
+<div class="rooms">
+
+{% for room in rooms %}
+
+<div class="room-card">
+
+<img src="/{{ room.image_path }}">
+
+<div class="room-info">
+
+<h3>{{ room.title }}</h3>
+
+<p>📍 {{ room.location }}</p>
+
+<p>💵 Rs {{ room.price }}</p>
+
+<p>
+
+Status :
+
+{% if room.status=="available" %}
+
+<span class="available">🟢 Available</span>
+
+{% else %}
+
+<span class="booked">🔴 Booked</span>
+
+{% endif %}
+
+</p>
+
+<a href="/room/{{ room.id }}">
+
+<button class="view-btn">
+
+View Details
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

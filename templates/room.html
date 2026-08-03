@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>{{ room.title }}</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/search">Search</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="room-details">
+
+<img class="room-cover"
+src="/static/{{ room['cover_image'] }}">
+
+<div class="room-content">
+
+<h1 class="room-title">
+{{ room["title"] }}
+</h1>
+
+<p class="room-location">
+📍 {{ room["location"] }}
+</p>
+
+<p class="room-price">
+Rs {{ room["price"] }}
+<span class="room-status">
+{{ room["status"] }}
+</span>
+</p>
+
+<hr>
+
+<h2>Description</h2>
+
+<p>
+{{ room["description"] }}
+</p>
+
+<a href="/book/{{ room['id'] }}">
+<button class="book-btn">
+Book Now
+</button>
+</a>
+
+</div>
+
+</div>
+</body>
+
+</html>

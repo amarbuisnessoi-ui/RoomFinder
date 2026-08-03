@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>RoomFinder</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>RoomFinder</h2>
+
+<div>
+
+<a href="/login">Login</a>
+
+<a href="/register">Sign Up</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>
+Find Your Perfect Room
+</h1>
+
+<p>
+Verified rooms across Nepal.
+</p>
+
+<form action="/search">
+
+<input
+type="text"
+name="location"
+placeholder="Search by city">
+
+<button>
+Search
+</button>
+
+</form>
+
+</section>
+
+<section>
+
+<h2>🏠 Available Rooms</h2>
+
+<div class="rooms">
+
+{% for room in available_rooms %}
+
+<div class="room-card">
+
+<img src="/{{ room['image_path'] }}">
+
+<h3>{{ room['title'] }}</h3>
+
+<p>📍 {{ room['location'] }}</p>
+
+<p><b>Rs {{ room['price'] }}/month</b></p>
+
+<a href="/room/{{ room['id'] }}">
+View Details
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="rooms">
+
+{% for room in rooms %}
+
+<div class="room-card">
+
+<img
+src="/{{ room['image_path'] }}">
+
+<h3>
+{{ room['title'] }}
+</h3>
+
+<p>
+{{ room['location'] }}
+</p>
+
+<p>
+Rs {{ room['price'] }}
+</p>
+
+<a href="/room/{{ room['id'] }}">
+View Details
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+</body>
+
+</html>

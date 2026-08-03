@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Bookings</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>RoomFinder</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<h1>My Bookings</h1>
+
+<div class="rooms">
+
+{% if bookings %}
+
+    {% for booking in bookings %}
+
+    <div class="room-card">
+
+        <img src="{{ url_for('static', filename=booking.cover_image) }}">
+
+        <h3>{{ booking.title }}</h3>
+
+        <p>📍 {{ booking.location }}</p>
+
+        <p>Check-in: {{ booking.checkin }}</p>
+
+        <p>Check-out: {{ booking.checkout }}</p>
+
+        <p>Status: <strong>{{ booking.booking_status }}</strong></p>
+
+        {% if booking.booking_status == "accepted" %}
+            <a href="/payment/{{ booking.id }}">
+                <button>Pay Now</button>
+            </a>
+        {% elif booking.booking_status == "pending" %}
+            <button disabled>Waiting for Owner Approval</button>
+        {% elif booking.booking_status == "confirmed" %}
+            <button disabled>Payment Completed ✓</button>
+        {% elif booking.booking_status == "rejected" %}
+            <button disabled>Booking Rejected</button>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<h3>No bookings yet.</h3>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

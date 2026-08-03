@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Rooms</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🏠 RoomFinder</h2>
+
+    <div>
+        <a href="/owner/dashboard">Dashboard</a>
+        <a href="/room/add">Add Room</a>
+        <a href="/owner/bookings">Bookings</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>My Rooms</h1>
+
+    <a href="/room/add">
+        <button class="primary-btn">
+            ➕ Upload New Room
+        </button>
+    </a>
+
+    <br><br>
+
+    <div class="rooms">
+
+        {% for room in rooms %}
+
+        <div class="room-card">
+
+            <img src="/{{ room['image_path'] }}">
+
+            <h3>{{ room["title"] }}</h3>
+
+            <p>📍 {{ room["location"] }}</p>
+
+            <p><strong>Rs {{ room["price"] }}</strong></p>
+
+            {% if room["status"]=="available" %}
+                <p class="available">🟢 Available</p>
+            {% else %}
+                <p class="booked">🔴 {{ room["status"] }}</p>
+            {% endif %}
+
+            <div class="actions">
+
+                <a href="/room/{{ room['id'] }}">
+                    <button>👁 View</button>
+                </a>
+
+                <a href="/room/edit/{{ room['id'] }}">
+                    <button>✏ Edit</button>
+                </a>
+
+                <a href="/room/delete/{{ room['id'] }}">
+                    <button class="danger-btn">
+                        🗑 Delete
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

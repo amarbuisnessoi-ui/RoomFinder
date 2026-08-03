@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Booking Requests</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+
+<a href="/owner/dashboard">Dashboard</a>
+
+<a href="/myrooms">My Rooms</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<h1>📅 Booking Requests</h1>
+
+{% if bookings %}
+
+<div class="rooms">
+
+{% for booking in bookings %}
+
+<div class="room-card">
+
+<img src="/{{ booking.cover_image }}">
+
+<h2>{{ booking.title }}</h2>
+
+<p>👤 <b>{{ booking.fullname }}</b></p>
+
+<p>📧 {{ booking.email }}</p>
+
+<p>📍 {{ booking.location }}</p>
+
+<p>📅 {{ booking.checkin }} → {{ booking.checkout }}</p>
+
+<p>
+
+Status :
+
+{% if booking.booking_status=="pending" %}
+
+<span class="pending-badge">
+
+Pending
+
+</span>
+
+{% elif booking.booking_status=="accepted" %}
+
+<span class="accepted-badge">
+
+Accepted
+
+</span>
+
+{% elif booking.booking_status=="confirmed" %}
+
+<span class="confirmed-badge">
+
+Paid
+
+</span>
+
+{% else %}
+
+<span class="rejected-badge">
+
+Rejected
+
+</span>
+
+{% endif %}
+
+</p>
+
+{% if booking.booking_status=="pending" %}
+
+<div class="booking-buttons">
+
+<a href="/owner/booking/accept/{{ booking.id }}">
+
+<button class="accept-btn">
+
+✔ Accept
+
+</button>
+
+</a>
+
+<a href="/owner/booking/reject/{{ booking.id }}">
+
+<button class="reject-btn">
+
+✖ Reject
+
+</button>
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<h2>No booking requests yet.</h2>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

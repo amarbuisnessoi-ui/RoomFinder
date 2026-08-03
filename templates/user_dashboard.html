@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>User Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+<a href="/">Home</a>
+<a href="/mybookings">My Bookings</a>
+<a href="/logout">Logout</a>
+</div>
+
+</nav>
+
+<div class="container">
+
+<h1>Welcome {{ fullname }} 👋</h1>
+
+<p>Find your next room in seconds.</p>
+
+<form action="/search">
+
+<input
+type="text"
+name="location"
+placeholder="Search location...">
+
+<button>
+🔍 Search
+</button>
+
+</form>
+
+<br>
+
+<h2>🔥 Recommended Rooms</h2>
+
+<div class="rooms">
+
+{% for room in available_rooms %}
+
+<div class="room-card">
+
+<img src="/{{ room.cover_image }}">
+
+<h3>{{ room.title }}</h3>
+
+<p>📍 {{ room.location }}</p>
+
+<p><b>Rs {{ room.price }}</b></p>
+
+<a href="/room/{{ room.id }}">
+<button>
+View Room
+</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

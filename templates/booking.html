@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Book Room</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="top-nav">
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/mybookings">My Bookings</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="booking-page">
+
+<div class="booking-image">
+
+<img src="/{{ room.cover_image }}">
+
+</div>
+
+<div class="booking-box">
+
+<h1>{{ room.title }}</h1>
+
+<p>📍 {{ room.location }}</p>
+
+<h2>Rs {{ room.price }}/night</h2>
+
+<form method="POST">
+
+<label>Check In</label>
+
+<input
+type="date"
+name="checkin"
+required>
+
+<label>Check Out</label>
+
+<input
+type="date"
+name="checkout"
+required>
+
+<button class="book-btn">
+
+Book Now
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

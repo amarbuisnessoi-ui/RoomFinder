@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Upload Room</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+
+<a href="/owner/dashboard">Dashboard</a>
+
+<a href="/myrooms">My Rooms</a>
+
+<a href="/owner/bookings">Bookings</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</nav>
+
+<div class="upload-box">
+
+<h1>📸 Upload New Room</h1>
+
+<p>
+Fill in the details below to publish your room.
+</p>
+
+<form method="POST"
+enctype="multipart/form-data">
+
+<label>Room Title</label>
+
+<input
+type="text"
+name="title"
+placeholder="Cozy Single Room"
+required>
+
+<label>Description</label>
+
+<textarea
+name="description"
+rows="5"
+placeholder="Describe your room..."
+required></textarea>
+
+<label>Location</label>
+
+<input
+type="text"
+name="location"
+placeholder="Chitwan"
+required>
+
+<label>Monthly Rent (Rs)</label>
+
+<input
+type="number"
+name="price"
+placeholder="2500"
+required>
+
+<label>📷 Cover Image</label>
+
+<input
+type="file"
+name="cover_image"
+required>
+
+<br><br>
+
+<button class="primary-btn">
+
+🚀 Upload Room
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

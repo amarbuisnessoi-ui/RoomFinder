@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Search Rooms</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>🏠 RoomFinder</h2>
+
+<div>
+
+<a href="/">Home</a>
+
+<a href="/dashboard">Dashboard</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="hero">
+
+<h1>Find Your Perfect Room</h1>
+
+<p>Search by location and budget</p>
+
+<form action="/search" method="GET">
+
+<input
+type="text"
+name="location"
+placeholder="📍 Enter location"
+value="{{ keyword }}">
+
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%;margin-top:10px;">
+
+<input
+type="number"
+name="min_price"
+placeholder="Min Price"
+value="{{ min_price }}"
+style="width:200px;">
+
+<input
+type="number"
+name="max_price"
+placeholder="Max Price"
+value="{{ max_price }}"
+style="width:200px;">
+
+</div>
+
+<button type="submit">
+🔍 Search Rooms
+</button>
+
+</form>
+
+</div>
+
+{% if rooms %}
+
+<div class="rooms">
+
+{% for room in rooms %}
+
+<div class="room-card">
+
+<img src="/static/{{ room['cover_image'] }}">
+
+<h3>{{ room["title"] }}</h3>
+
+<p>📍 {{ room["location"] }}</p>
+
+<p><strong>Rs {{ room["price"] }}</strong></p>
+
+<a href="/room/{{ room['id'] }}">
+View Room
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="hero">
+
+<h2>No rooms found 😕</h2>
+
+<p>Try another location or change your budget.</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+
+</html>

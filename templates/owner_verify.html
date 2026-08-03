@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Owner Verification</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for(
+'static',
+filename='css/style.css'
+) }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Verify Owner Account</h1>
+<h2>Owner Verification</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Citizenship Number</label><br>
+    <input
+        type="text"
+        name="citizenship_number"
+        required
+    ><br><br>
+
+    <label>Citizenship Photo</label><br>
+    <input
+        type="file"
+        name="citizenship_photo"
+        accept="image/*"
+        required
+    ><br><br>
+
+    <button type="submit">
+        Submit
+    </button>
+
+</form>
+
+<form
+method="POST"
+enctype="multipart/form-data">
+
+<label>
+Citizenship Number
+</label>
+
+<input
+type="text"
+name="citizenship"
+required>
+
+<label>
+Upload Citizenship Photo
+</label>
+
+<input
+type="file"
+name="document"
+required>
+
+<br><br>
+
+<button type="submit">
+Submit Verification
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

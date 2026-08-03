@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>eSewa Payment</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-card">
+
+<h1>Complete Payment</h1>
+
+<h2>{{ booking["title"] }}</h2>
+
+<p>
+Amount:
+<strong>Rs {{ booking["price"] }}</strong>
+</p>
+
+<p>
+Booking Status:
+<strong>{{ booking["booking_status"] }}</strong>
+</p>
+
+<form action="/payment/{{ booking['id'] }}" method="POST">
+
+<button
+class="book-btn"
+type="submit">
+
+💳 Pay with eSewa
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/mybookings">
+Back
+</a>
+
+</div>
+
+</body>
+
+</html>
