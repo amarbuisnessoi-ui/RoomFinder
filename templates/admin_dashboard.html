@@ -61,75 +61,12 @@ filename='css/style.css') }}">
 
 </div>
 
-<div class="room-card">
-
-<h2>{{ pending_rooms|length }}</h2>
-
-<p>Pending Rooms</p>
-
-</div>
-
 </div>
 
 <br>
+<h2>👤 Owners</h2>
 
-<h2>🪪 Owner Verification Requests</h2>
-
-<div class="rooms">
-
-{% if pending_owners %}
-
-{% for owner in pending_owners %}
-
-<div class="room-card">
-
-<h3>{{ owner.fullname }}</h3>
-
-<p><b>Email</b></p>
-
-<p>{{ owner.email }}</p>
-
-<p><b>Citizenship No.</b></p>
-
-<p>{{ owner.citizenship_number }}</p>
-
-{% if owner.document_image %}
-
-<img
-src="{{ url_for('static',
-filename=owner.document_image) }}">
-
-{% endif %}
-
-<br><br>
-
-<a
-href="/admin/approve_owner/{{ owner.id }}">
-
-✅ Approve
-
-</a>
-
-<br><br>
-
-<a
-href="/admin/reject_owner/{{ owner.id }}">
-
-❌ Reject
-
-</a>
-
-</div>
-
-{% endfor %}
-
-{% else %}
-
-<p>No pending owner verification.</p>
-
-{% endif %}
-
-</div>
+<p>Owner verification has been disabled for Version 1.</p>
 
 <br><hr><br>
 

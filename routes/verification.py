@@ -21,13 +21,12 @@ UPLOAD_FOLDER = "static/uploads"
     methods=["GET", "POST"]
 )
 def owner_verify():
-
     if "user_id" not in session:
         return redirect("/login")
-
-    # Only owners can verify
     if session["role"] != "owner":
         return "Access Denied"
+
+    return redirect("/owner/dashboard")
 
     conn = get_db()
 

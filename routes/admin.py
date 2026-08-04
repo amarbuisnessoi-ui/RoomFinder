@@ -62,29 +62,6 @@ def admin_dashboard():
 
     """).fetchall()
 
-    pending_owners = conn.execute("""
-
-    SELECT
-        owner_verification.*,
-        users.fullname,
-        users.email
-
-    FROM owner_verification
-
-    JOIN users
-
-    ON owner_verification.owner_id=users.id
-
-    WHERE owner_verification.status='pending'
-
-    ORDER BY owner_verification.id DESC
-
-    """).fetchall()
-    print("Pending owners found:",                              len(pending_owners))
-
-    for owner in pending_owners:
-        print(dict(owner))
-
     conn.close()
 
     return render_template(
@@ -98,37 +75,7 @@ def admin_dashboard():
         available_rooms=available_rooms,
 
         pending_rooms=pending_rooms,
-
-        pending_owners=pending_owners
     )
-
-
-@admin_bp.route("/admin/approve_owner/<int:id>")
-def approve_owner(id):
-
-    if not is_admin():
-        return redirect("/login")
-
-    conn = get_db()
-
-    conn.execute("""
-
-    UPDATE owner_verification
-
-    SET status='approved'
-
-    WHERE id=?
-
-    """,
-    (
-        id,
-    ))
-
-    conn.commit()
-
-    conn.close()
-
-    return redirect("/admin")
    
 @admin_bp.route("/admin/approve_room/<int:id>")
 def approve_room(id):

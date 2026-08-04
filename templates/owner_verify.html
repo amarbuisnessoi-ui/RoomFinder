@@ -1,82 +1,29 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
+    <title>Owner Verification</title>
 
-<title>Owner Verification</title>
-
-<link
-rel="stylesheet"
-href="{{ url_for(
-'static',
-filename='css/style.css'
-) }}">
-
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>Verify Owner Account</h1>
-<h2>Owner Verification</h2>
+    <h1>Owner Registration Complete</h1>
 
-<form method="POST" enctype="multipart/form-data">
+    <p>Your owner account has been created successfully.</p>
 
-    <label>Citizenship Number</label><br>
-    <input
-        type="text"
-        name="citizenship_number"
-        required
-    ><br><br>
+    <p>You can now upload your rooms.</p>
 
-    <label>Citizenship Photo</label><br>
-    <input
-        type="file"
-        name="citizenship_photo"
-        accept="image/*"
-        required
-    ><br><br>
-
-    <button type="submit">
-        Submit
-    </button>
-
-</form>
-
-<form
-method="POST"
-enctype="multipart/form-data">
-
-<label>
-Citizenship Number
-</label>
-
-<input
-type="text"
-name="citizenship"
-required>
-
-<label>
-Upload Citizenship Photo
-</label>
-
-<input
-type="file"
-name="document"
-required>
-
-<br><br>
-
-<button type="submit">
-Submit Verification
-</button>
-
-</form>
+    <a href="/owner/dashboard">
+        <button>Go to Dashboard</button>
+    </a>
 
 </div>
 
 </body>
-
 </html>

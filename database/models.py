@@ -1,4 +1,5 @@
-from database.db import get_db
+from database.db import get_db 
+from database.db import sqlite3
 
 
 def create_tables():
@@ -10,15 +11,51 @@ def create_tables():
     conn.execute("""
     CREATE TABLE IF NOT EXISTS users(
 
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id INTEGER PRIMARY KEY                                      AUTOINCREMENT,
 
-        fullname TEXT NOT NULL,
+    fullname TEXT NOT NULL,
 
-        email TEXT UNIQUE NOT NULL,
+    email TEXT UNIQUE NOT NULL,
 
-        password TEXT NOT NULL,
+    password TEXT NOT NULL,
 
-        role TEXT NOT NULL
+    role TEXT NOT NULL,
+
+    email_verified INTEGER DEFAULT 1
+    )
+    """)
+        # Add email_verified to old databases
+    try:
+
+        conn.execute("""
+        ALTER TABLE users
+        ADD COLUMN email_verified INTEGER     
+        DEFAULT 1
+        """)
+
+    except sqlite3.OperationalError:
+
+        pass
+    
+        # ---------------- EMAIL VERIFICATION ---------------- #
+
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS                             email_verification(
+
+        id INTEGER PRIMARY KEY                                      AUTOINCREMENT,
+
+        user_id INTEGER NOT NULL,
+
+        otp_hash TEXT NOT NULL,
+
+        expires_at TEXT NOT NULL,
+
+        attempts INTEGER DEFAULT 0,
+
+        created_at TIMESTAMP DEFAULT                       CURRENT_TIMESTAMP,
+
+        FOREIGN KEY(user_id)
+        REFERENCES users(id)
     )
     """)
 

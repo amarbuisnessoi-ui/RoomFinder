@@ -39,37 +39,27 @@ def owner_dashboard():
     AND room_images.is_cover = 1
     WHERE owner_id=?
     """, (session["user_id"],)).fetchall()
+    pending_bookings = conn.execute("""
+    SELECT COUNT(*)
+    FROM bookings
+    WHERE owner_id=?
+    AND booking_status='pending'
+    """, (session["user_id"],)).fetchone()[0]
+
+    confirmed_bookings = conn.execute("""
+    SELECT COUNT(*)
+    FROM bookings
+    WHERE owner_id=?
+    AND booking_status='confirmed'
+    """, (session["user_id"],)).fetchone()[0]
     
 
-    verification = conn.execute("""
-    SELECT *
-    FROM owner_verification
-    WHERE owner_id=?
-    AND status='approved'
-    """,
-    (
-        session["user_id"],
-    )
-    ).fetchone()
-
     conn.close()
-
-    if not verification:
-
-        return """
-        <h2>Waiting For Verification</h2>
-
-        <p>
-        Your citizenship is under review.
-        </p>
-
-        <a href="/owner/verify">
-        View Verification
-        </a>
-        """
     return render_template(
     "owner_dashboard.html",
     fullname=session["fullname"],
     rooms=rooms,
-    total_earnings=total_earnings
+    total_earnings=total_earnings,
+    pending_bookings=pending_bookings,
+    confirmed_bookings=confirmed_bookings
      )
