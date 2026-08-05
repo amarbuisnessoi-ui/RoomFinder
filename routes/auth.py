@@ -92,87 +92,48 @@ def register():
             </a>
             """
 
-        # New accounts are unverified
+        # Create new account
         cursor = conn.execute("""
         INSERT INTO users(
-
             fullname,
             email,
             password,
-            role,
-            email_verified
-
-        )
-        VALUES(?,?,?,?,?)
-        """,
-        (
-            fullname,
-            email,
-            password,
-            role,
-            0
-        ))
-
-        user_id = cursor.lastrowid
-
-        otp = generate_otp()
-
-        otp_hash = hash_otp(otp)
-
-        expires_at = (
-            datetime.utcnow()
-            + timedelta(minutes=10)
-        ).isoformat()
-
-        conn.execute("""
-        INSERT INTO email_verification(
-
-            user_id,
-            otp_hash,
-            expires_at,
-            attempts
-
+            role
         )
         VALUES(?,?,?,?)
         """,
         (
-            user_id,
-            otp_hash,
-            expires_at,
-            0
+            fullname,
+            email,
+            password,
+            role
         ))
+
+        user_id = cursor.lastrowid
 
         conn.commit()
 
         conn.close()
 
-        try:
+        # Automatically log in the new user
+        session["user_id"] = user_id
 
-            send_otp_email(
-                email,
-                otp
-            )
+        session["fullname"] = fullname
 
-        except Exception as error:
+        session["email"] = email
 
-            print(
-                "EMAIL ERROR:",
-                error
-            )
+        session["role"] = role
 
-            return """
-            <h2>Account created, but email could not be sent.</h2>
+        # Redirect directly to the correct dashboard
+        if role == "admin":
 
-            <p>
-            Please contact the administrator.
-            </p>
-            """
+            return redirect("/admin")
 
-        session["verification_user_id"] = user_id
+        if role == "owner":
 
-        return redirect(
-            "/verify-email"
-        )
+            return redirect("/owner/dashboard")
+
+        return redirect("/dashboard")
 
     return render_template(
         "register.html"
